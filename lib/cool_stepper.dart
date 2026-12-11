@@ -220,34 +220,41 @@ class _CoolStepperState extends State<CoolStepper> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: <Widget>[
-          Flexible(
-            child: Visibility(
-              visible: !_isFirst(currentStep),
-              maintainSize: false,
-              maintainAnimation: true,
-              maintainState: true,
-              child: ElevatedButton.icon(
-                onPressed: onStepBack,
-                icon: Icon(Icons.arrow_back, size: 18),
-                label: Text(
-                  getPrevLabel(),
-                  style: widget.config.backButtonTextStyle ??
-                      Theme.of(context).textTheme.labelMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color:
-                                Theme.of(context).colorScheme.onSurfaceVariant,
-                          ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor:
-                      Theme.of(context).colorScheme.surfaceContainerHighest,
-                  foregroundColor:
-                      Theme.of(context).colorScheme.onSurfaceVariant,
-                  elevation: 0,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Visibility(
+                visible: !_isFirst(currentStep),
+                maintainSize: false,
+                maintainAnimation: true,
+                maintainState: true,
+                child: ElevatedButton.icon(
+                  onPressed: onStepBack,
+                  icon: Icon(Icons.arrow_back, size: 18),
+                  label: Text(
+                    getPrevLabel(),
+                    style:
+                        widget.config.backButtonTextStyle ??
+                        Theme.of(context).textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Theme.of(
+                      context,
+                    ).colorScheme.surfaceContainerHighest,
+                    foregroundColor: Theme.of(
+                      context,
+                    ).colorScheme.onSurfaceVariant,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 ),
               ),
@@ -257,58 +264,66 @@ class _CoolStepperState extends State<CoolStepper> {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: counter,
           ),
-          Flexible(
-            child: ElevatedButton.icon(
-              onPressed: widget.config.isNextButtonLoading ? null : onStepNext,
-              icon: widget.config.isNextButtonLoading
-                  ? const SizedBox.shrink()
-                  : Icon(
-                      _isLast(currentStep) ? Icons.check : Icons.arrow_forward,
-                      size: 18,
-                      color: _isLast(currentStep)
-                          ? Theme.of(context).colorScheme.onPrimary
-                          : Theme.of(context).colorScheme.onPrimaryContainer,
-                    ),
-              label: widget.config.isNextButtonLoading
-                  ? SizedBox(
-                      height: 18,
-                      width: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          _isLast(currentStep)
-                              ? Theme.of(context).colorScheme.onTertiary
-                              : Theme.of(context).colorScheme.onPrimary,
-                        ),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: ElevatedButton.icon(
+                onPressed: widget.config.isNextButtonLoading
+                    ? null
+                    : onStepNext,
+                icon: widget.config.isNextButtonLoading
+                    ? const SizedBox.shrink()
+                    : Icon(
+                        _isLast(currentStep)
+                            ? Icons.check
+                            : Icons.arrow_forward,
+                        size: 18,
+                        color: _isLast(currentStep)
+                            ? Theme.of(context).colorScheme.onPrimary
+                            : Theme.of(context).colorScheme.onPrimaryContainer,
                       ),
-                    )
-                  : Text(
-                      getNextLabel(),
-                      style: widget.config.nextButtonTextStyle ??
-                          Theme.of(context).textTheme.labelMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: _isLast(currentStep)
-                                    ? Theme.of(context).colorScheme.onPrimary
-                                    : Theme.of(context)
-                                        .colorScheme
-                                        .onPrimaryContainer,
-                              ),
-                    ),
-              style: ElevatedButton.styleFrom(
-                elevation: 0,
-                padding: EdgeInsets.symmetric(
-                  horizontal: widget.config.isNextButtonLoading ? 20 : 16,
-                  vertical: 10,
+                label: widget.config.isNextButtonLoading
+                    ? SizedBox(
+                        height: 18,
+                        width: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            _isLast(currentStep)
+                                ? Theme.of(context).colorScheme.onTertiary
+                                : Theme.of(context).colorScheme.onPrimary,
+                          ),
+                        ),
+                      )
+                    : Text(
+                        getNextLabel(),
+                        style:
+                            widget.config.nextButtonTextStyle ??
+                            Theme.of(context).textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _isLast(currentStep)
+                                  ? Theme.of(context).colorScheme.onPrimary
+                                  : Theme.of(
+                                      context,
+                                    ).colorScheme.onPrimaryContainer,
+                            ),
+                      ),
+                style: ElevatedButton.styleFrom(
+                  elevation: 0,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: widget.config.isNextButtonLoading ? 20 : 16,
+                    vertical: 10,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  backgroundColor: _isLast(currentStep)
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.primaryContainer,
+                  foregroundColor: _isLast(currentStep)
+                      ? Theme.of(context).colorScheme.primary
+                      : Theme.of(context).colorScheme.onPrimaryContainer,
                 ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                backgroundColor: _isLast(currentStep)
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.primaryContainer,
-                foregroundColor: _isLast(currentStep)
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.onPrimaryContainer,
               ),
             ),
           ),
@@ -316,8 +331,6 @@ class _CoolStepperState extends State<CoolStepper> {
       ),
     );
 
-    return Column(
-      children: [content, buttons],
-    );
+    return Column(children: [content, buttons]);
   }
 }
